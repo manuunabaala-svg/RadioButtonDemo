@@ -1,0 +1,64 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class RadioButtonDemo extends JFrame {
+    private JLabel imageLabel;
+    private JRadioButton birdBtn, catBtn, dogBtn, rabbitBtn, pigBtn;
+    private ButtonGroup group;
+
+    public RadioButtonDemo() {
+        // Setup Frame
+        setTitle("RadioButtonDemo");
+        setSize(450, 300);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new BorderLayout(10, 10));
+
+        // Create Radio Buttons
+        birdBtn = new JRadioButton("Bird");
+        catBtn = new JRadioButton("Cat");
+        dogBtn = new JRadioButton("Dog");
+        rabbitBtn = new JRadioButton("Rabbit");
+        pigBtn = new JRadioButton("Pig");
+
+        // Group them to ensure only one is selected at a time
+        group = new ButtonGroup();
+        JRadioButton[] buttons = {birdBtn, catBtn, dogBtn, rabbitBtn, pigBtn};
+        
+        JPanel radioPanel = new JPanel(new GridLayout(5, 1));
+        for (JRadioButton btn : buttons) {
+            group.add(btn);
+            radioPanel.add(btn);
+            btn.addActionListener(new PetListener());
+        }
+
+        // Image Display Label
+        imageLabel = new JLabel("Select a pet", SwingConstants.CENTER);
+
+        // Add components to frame
+        add(radioPanel, BorderLayout.WEST);
+        add(imageLabel, BorderLayout.CENTER);
+    }
+
+    // Inner class to handle events
+    private class PetListener implements ActionListener {
+        public void actionPerformed(ActionEvent e) {
+            String petName = e.getActionCommand();
+            
+            // 1. Display selection in a Message Box
+            JOptionPane.showMessageDialog(null, "Selection: " + petName);
+            
+            // 2. Update the Image (Ensure images like 'pig.png' are in your project folder)
+            String fileName = petName.toLowerCase() + ".png"; 
+            ImageIcon icon = new ImageIcon(fileName);
+            imageLabel.setIcon(icon);
+            imageLabel.setText(""); // Clear text once image is loaded
+        }
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            new RadioButtonDemo().setVisible(true);
+        });
+    }
+}
